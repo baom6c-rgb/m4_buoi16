@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>View Blog</title>
+    <style>
+        body { font-family: Arial; max-width: 900px; margin: 40px auto; }
+        .nav { background: #f5f5f5; padding: 12px; border-radius: 8px; margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        .card { background: white; padding: 25px; border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .muted { color: #666; font-size: 0.9rem; }
+        .inline { display: inline; }
+        .danger { background: none; color: #c00; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/blogs}">Posts</a>
+
+    <span sec:authorize="isAuthenticated()">
+        | <a th:href="@{/logout}">Logout</a>
+    </span>
+
+    <span sec:authorize="isAnonymous()">
+        | <a th:href="@{/login}">Login</a>
+    </span>
+</div>
+
+<div class="card">
+    <h2 th:text="${blog.title}"></h2>
+    <p class="muted">Author: <span th:text="${blog.author}"></span></p>
+
+    <div th:utext="${blog.content}" style="margin-top

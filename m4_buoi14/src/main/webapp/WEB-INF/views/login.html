@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 60px auto; }
+        .card { background: white; padding: 25px; border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);}
+        label { margin-top: 10px; display: block; }
+        input { width: 100%; padding: 10px; margin-top: 6px;
+            border: 1px solid #ccc; border-radius: 5px; }
+        .btn { width: 100%; padding: 10px; background: #007bff;
+            border: none; border-radius: 5px; color: white; margin-top: 15px; }
+        .muted { color: gray; margin-top: 15px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Login</h2>
+
+    <form th:action="@{/login}" method="post">
+        <label>Username</label>
+        <input type="text" name="username">
+
+        <label>Password</label>
+        <input type="password" name="password">
+
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p class="muted">
+        Demo accounts:<br>
+        user / 12345 (USER)<br>
+        admin / 12345 (ADMIN)
+    </p>
+</div>
+
+</body>
+</html>
